@@ -3,100 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WETCOM STUDIOS · Videojuegos</title>
-  <meta name="description" content="WETCOM STUDIOS. Videojuegos para jugar directo en el navegador.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111'/><path d='M6 10l4.500 12L16 13l5.500 9L26 10' fill='none' stroke='%23c6f432' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <title>WETCOM STUDIOS · Biblioteca de juegos</title>
+  <meta name="description" content="La biblioteca de juegos de WETCOM STUDIOS.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@900&family=Inter+Tight:wght@400;500;700;800&family=Nosifer&family=Orbitron:wght@700&family=Poiret+One&family=Racing+Sans+One&family=Rubik+Glitch&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="wetcom/portal.css">
 </head>
 <body>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
 
-  <header class="barra">
-    <a class="marca" href="#inicio">wetcom<span>studios</span></a>
-    <nav>
-      <a href="#juegos">Juegos</a>
-      <a href="#estudio">Estudio</a>
-    </nav>
-  </header>
+  <main>
+    <header class="portada">
+      <h1>Biblioteca de juegos</h1>
+      <nav class="franjas" aria-label="WETCOM">
+        <a class="franja" data-escena="0" href="#ficcion" aria-label="W: ficción"><span class="letra w">W</span></a>
+        <a class="franja" data-escena="1" href="#terror" aria-label="E: terror"><span class="letra e">E</span></a>
+        <a class="franja" data-escena="2" href="#ficcion" aria-label="T: ficción"><span class="letra t">T</span></a>
+        <a class="franja" data-escena="3" href="#ficcion" aria-label="C: ficción"><span class="letra c">C</span></a>
+        <a class="franja" data-escena="4" href="#terror" aria-label="O: terror"><span class="letra o">O</span></a>
+        <a class="franja" data-escena="5" href="#deporte" aria-label="M: deporte"><span class="letra m">M</span></a>
+      </nav>
+      <a class="entrar" href="#terror">Entrar</a>
+    </header>
 
-  <section class="heroe" id="inicio">
-    <h1>Juegos que abrís<br>y <mark>jugás.</mark></h1>
-    <div class="intro">
-      <p>Somos WETCOM STUDIOS. Hacemos videojuegos que corren directo en tu navegador.</p>
-      <a class="boton" href="#juegos">Ver juegos <span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
-
-  <main id="juegos" class="seccion">
-    <div class="encabezado">
-      <h2>Juegos</h2>
-      <p id="contador"></p>
-    </div>
-    <div class="grilla" id="lista"></div>
-    <noscript><p>Activá JavaScript para ver el catálogo, o entrá directo a <a href="https://poolrooms.wetcom.ar/">DROWNED</a>.</p></noscript>
+    <section class="zona" id="terror" data-base="6" data-escena="6">
+      <h2>Terror</h2>
+      <div class="tarjetas"></div>
+    </section>
+    <section class="zona" id="ficcion" data-base="7" data-escena="7">
+      <h2>Ficción</h2>
+      <div class="tarjetas"></div>
+    </section>
+    <section class="zona" id="deporte" data-base="8" data-escena="8">
+      <h2>Deporte</h2>
+      <div class="tarjetas"></div>
+    </section>
+    <footer class="pie">
+      <p class="lema">Juegos que abrís y jugás. Sin descargas, sin instalaciones.</p>
+      <p>© <span id="anio"></span> WETCOM STUDIOS</p>
+    </footer>
   </main>
 
-  <section id="estudio" class="seccion">
-    <div class="estudio">
-      <h2>El estudio</h2>
-      <ul>
-        <li><strong>Sin descargas</strong> Entrás a la página y el juego ya está ahí.</li>
-        <li><strong>Sin instalaciones</strong> No hace falta configurar nada antes de empezar.</li>
-        <li><strong>En tu navegador</strong> Un enlace alcanza para jugar y compartir.</li>
-      </ul>
-    </div>
-  </section>
-
-  <footer>
-    <span>© <span id="anio"></span> WETCOM STUDIOS</span>
-    <a href="#inicio">Volver arriba ↑</a>
-  </footer>
-
-  <script src="juegos.js"></script>
-  <script>
-    function crear(tag, clase, texto) {
-      const el = document.createElement(tag);
-      if (clase) el.className = clase;
-      if (texto) el.textContent = texto;
-      return el;
-    }
-
-    const lista = document.getElementById("lista");
-
-    JUEGOS.forEach(juego => {
-      const ficha = crear("a", "juego");
-      ficha.href = juego.url;
-      ficha.target = "_blank";
-      ficha.rel = "noopener";
-
-      const portada = crear("div", "portada");
-      if (juego.imagen) {
-        const img = crear("img");
-        img.src = juego.imagen;
-        img.alt = "";
-        portada.append(img);
-      } else {
-        portada.append(crear("span", "", juego.titulo));
-      }
-
-      const etiquetas = crear("ul");
-      (juego.etiquetas || []).forEach(e => etiquetas.append(crear("li", "", e)));
-
-      const texto = crear("div", "texto");
-      texto.append(etiquetas, crear("h3", "", juego.titulo), crear("p", "", juego.descripcion));
-
-      const datos = crear("div", "datos");
-      datos.append(texto, crear("span", "boton", "Jugar ahora ↗"));
-
-      ficha.append(portada, datos);
-      lista.append(ficha);
-    });
-
-    document.getElementById("contador").textContent =
-      JUEGOS.length + (JUEGOS.length === 1 ? " título" : " títulos");
-    document.getElementById("anio").textContent = new Date().getFullYear();
-  </script>
+  <script src="wetcom/vendor/three.min.js"></script>
+  <script src="wetcom/escenas.js"></script>
+  <script src="wetcom/portal.js"></script>
+  <script src="wetcom/dibujo.js"></script>
+  <script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
 </body>
 </html>
