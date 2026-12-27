@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WETCOM STUDIOS · Videojuegos</title>
+  <meta name="description" content="WETCOM STUDIOS. Videojuegos para jugar directo en el navegador.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f1a'/><circle cx='16' cy='16' r='6' fill='%23ff5a36'/><ellipse cx='16' cy='16' rx='13' ry='5' fill='none' stroke='%23efe6d2' stroke-width='1.6' transform='rotate(-28 16 16)'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <header class="barra">
+    <a class="marca" href="#inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="6" fill="#ff5a36"/>
+        <ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-28 16 16)"/>
+      </svg>
+      WETCOM <span>STUDIOS</span>
+    </a>
+    <nav>
+      <a href="#juegos">Juegos</a>
+      <a href="#estudio">Estudio</a>
+    </nav>
+  </header>
+
+  <section class="heroe" id="inicio">
+    <!-- Sol, órbitas y suelo en perspectiva -->
+    <svg class="cosmos" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd9a0"/>
+          <stop offset=".45" stop-color="#ff5a36"/>
+          <stop offset="1" stop-color="#8c1f3a"/>
+        </linearGradient>
+        <radialGradient id="halo">
+          <stop offset=".3" stop-color="#ff5a36" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#ff5a36" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="franjas">
+          <rect x="460" y="360" width="520" height="520" fill="#fff"/>
+          <path stroke="#000" d="M460 620h520" stroke-width="3"/>
+          <path stroke="#000" d="M460 650h520" stroke-width="6"/>
+          <path stroke="#000" d="M460 684h520" stroke-width="10"/>
+          <path stroke="#000" d="M460 722h520" stroke-width="15"/>
+        </mask>
+        <linearGradient id="fundido" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#000"/>
+          <stop offset=".5" stop-color="#fff"/>
+        </linearGradient>
+        <mask id="horizonte"><rect y="740" width="1440" height="160" fill="url(#fundido)"/></mask>
+      </defs>
+
+      <circle cx="720" cy="740" r="480" fill="url(#halo)"/>
+      <circle cx="720" cy="740" r="190" fill="url(#sol)" mask="url(#franjas)"/>
+
+      <g fill="none" stroke="#efe6d2" stroke-opacity=".16">
+        <ellipse cx="720" cy="740" rx="330" ry="330"/>
+        <ellipse cx="720" cy="740" rx="480" ry="480"/>
+        <ellipse cx="720" cy="740" rx="660" ry="660"/>
+      </g>
+      <g class="sat s1"><circle cx="1050" cy="740" r="7" fill="#efe6d2"/></g>
+      <g class="sat s2"><circle cx="240" cy="740" r="11" fill="#3fc1b5"/></g>
+      <g class="sat s3"><circle cx="720" cy="80" r="4" fill="#ff5a36"/></g>
+
+      <rect y="740" width="1440" height="160" fill="#0b0f1a"/>
+      <g mask="url(#horizonte)" stroke="#3fc1b5" stroke-opacity=".55" fill="none">
+        <path d="M0 741h1440M0 756h1440M0 778h1440M0 810h1440M0 856h1440"/>
+        <path d="M720 740 -720 900M720 740 -360 900M720 740 0 900M720 740 360 900M720 740V900M720 740 1080 900M720 740 1440 900M720 740 1800 900M720 740 2160 900"/>
+      </g>
+    </svg>
+
+    <div class="titular">
+      <p class="antetitulo">Estudio de videojuegos</p>
+      <h1>WETCOM<span>STUDIOS</span></h1>
+      <p class="lema">Mundos para explorar, directo desde tu navegador.</p>
+      <a class="boton" href="#juegos">Ver juegos</a>
+    </div>
+  </section>
+
+  <main id="juegos" class="seccion">
+    <div class="encabezado">
+      <h2>Juegos</h2>
+      <p id="contador"></p>
+    </div>
+    <div id="lista"></div>
+    <noscript><p>Activá JavaScript para ver el catálogo, o entrá directo a <a href="https://poolrooms.wetcom.ar/">DROWNED</a>.</p></noscript>
+  </main>
+
+  <section id="estudio" class="seccion estudio">
+    <h2>El estudio</h2>
+    <p class="declaracion">Hacemos juegos que se abren con un clic. <em>Sin descargas, sin instalaciones:</em> entrás y ya estás adentro.</p>
+  </section>
+
+  <footer>
+    <p class="gigante" aria-hidden="true">WETCOM</p>
+    <p>© <span id="anio"></span> WETCOM STUDIOS</p>
+  </footer>
+
+  <script src="juegos.js"></script>
+  <script>
+    function crear(tag, clase, texto) {
+      const el = document.createElement(tag);
+      if (clase) el.className = clase;
+      if (texto) el.textContent = texto;
+      return el;
+    }
+
+    const lista = document.getElementById("lista");
+
+    JUEGOS.forEach((juego, i) => {
+      const ficha = crear("article", "juego");
+
+      const portada = crear("a", "portada");
+      portada.href = juego.url;
+      portada.target = "_blank";
+      portada.rel = "noopener";
+      portada.setAttribute("aria-label", "Jugar " + juego.titulo);
+      if (juego.imagen) {
+        const img = crear("img");
+        img.src = juego.imagen;
+        img.alt = "";
+        portada.append(img);
+      } else {
+        portada.append(crear("span", "sin-imagen", juego.titulo));
+      }
+
+      const datos = crear("div", "datos");
+      const etiquetas = crear("ul");
+      (juego.etiquetas || []).forEach(e => etiquetas.append(crear("li", "", e)));
+
+      const jugar = crear("a", "boton", "Jugar ahora");
+      jugar.href = juego.url;
+      jugar.target = "_blank";
+      jugar.rel = "noopener";
+
+      const texto = crear("div");
+      texto.append(crear("h3", "", juego.titulo), crear("p", "", juego.descripcion), etiquetas);
+
+      datos.append(
+        crear("span", "numero", String(i + 1).padStart(2, "0")),
+        texto,
+        jugar
+      );
+      ficha.append(portada, datos);
+      lista.append(ficha);
+    });
+
+    document.getElementById("contador").textContent =
+      JUEGOS.length + (JUEGOS.length === 1 ? " título disponible" : " títulos disponibles");
+    document.getElementById("anio").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
