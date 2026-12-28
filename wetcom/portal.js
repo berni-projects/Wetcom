@@ -4,7 +4,7 @@
 //   escena: fondo al pasar el mouse. 0 a 5 = las de las letras · 6 DROWNED · 7 NINPHADORAH · 8 F0 GRAND PRIX
 //   url:    dirección del juego. Vacía = todavía sin enlace.
 const JUEGOS = [
-  { titulo: "DROWNED", zona: "terror", escena: 6, url: "https://poolrooms.wetcom.ar/", imagen: "imagenes/drowned.jpg",
+  { titulo: "DROWNED", zona: "terror", escena: 6, url: "https://poolrooms.wetcom.ar/", imagen: "imagenes/drowned.jpg", poster: true,
     texto: "Un complejo acuático sin dirección. Recuperá las cintas y cuidá el aire." },
   { titulo: "NINPHADORAH", zona: "ficcion", escena: 7, url: "https://ninphadorah.wetcom.ar/", imagen: "imagenes/ninphadorah.jpg",
     texto: "Una odisea entre mundos: veintitrés planetas, cuatro dimensiones y un infinito." },
@@ -32,6 +32,7 @@ JUEGOS.forEach(juego => {
     const img = crear("img");
     img.src = juego.imagen;
     img.alt = "";
+    if (juego.poster) img.className = "poster"; // vertical: se muestra entero
     tarjeta.append(img);
   }
   tarjeta.append(
