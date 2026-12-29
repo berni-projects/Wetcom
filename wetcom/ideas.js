@@ -39,7 +39,7 @@
   async function cargar() {
     try {
       const datos = await pedir(url(base + "/ideas?orderBy=fecha%20desc&pageSize=100&"));
-      lista.replaceChildren(...(datos.documents || []).map(d =>
+      lista.replaceChildren(...(datos.documents || []).filter(d => esIdea(d.fields.texto.stringValue)).map(d =>
         fila(d.fields.texto.stringValue, new Date(d.fields.fecha.timestampValue))));
       vacia.hidden = lista.children.length > 0;
     } catch (e) {
@@ -51,6 +51,7 @@
     evento.preventDefault();
     const texto = campo.value.trim();
     if (texto.length < 3) { aviso.textContent = "Escribí un poco más."; return; }
+    if (!esIdea(texto)) { aviso.textContent = "Eso no parece una idea. Contanos qué le pondrías al juego."; return; }
     boton.disabled = true;
     aviso.textContent = "Enviando…";
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);

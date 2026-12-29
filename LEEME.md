@@ -17,3 +17,5 @@ Para conectarlo, una sola vez:
 
 Las ideas quedan en la colección `ideas` y se ven en la web (las últimas 100).
 Para borrar una, hacelo desde la consola de Firebase.
+
+- FoX-MomEr está en `foxmomer/` (usa el Three.js de `wetcom/vendor/`). El filtro de ideas está en `wetcom/filtro.js`.
