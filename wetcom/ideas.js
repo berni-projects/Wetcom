@@ -1,0 +1,72 @@
+// Buzón de ideas para FoX-MomEr, guardadas en Firestore (API REST, sin librerías).
+(function () {
+  const form = document.getElementById("form-idea");
+  const campo = document.getElementById("idea");
+  const boton = form.querySelector("button");
+  const aviso = document.getElementById("aviso-idea");
+  const lista = document.getElementById("lista-ideas");
+
+  if (!FIREBASE.proyecto || !FIREBASE.clave) {
+    campo.disabled = boton.disabled = true;
+    aviso.textContent = "El buzón de ideas todavía no está conectado.";
+    return;
+  }
+
+  const base = "projects/" + FIREBASE.proyecto + "/databases/(default)/documents";
+  const url = ruta => "https://firestore.googleapis.com/v1/" + ruta + "key=" + encodeURIComponent(FIREBASE.clave);
+
+  async function pedir(direccion, opciones) {
+    const respuesta = await fetch(direccion, opciones);
+    if (!respuesta.ok) throw new Error("Firestore " + respuesta.status);
+    return respuesta.json();
+  }
+
+  function fila(texto, fecha) {
+    const li = document.createElement("li");
+    const p = document.createElement("p");
+    p.textContent = texto; // nunca como HTML: lo escribe cualquiera
+    const hora = document.createElement("time");
+    hora.dateTime = fecha.toISOString();
+    hora.textContent = fecha.toLocaleDateString("es-AR");
+    li.append(p, hora);
+    return li;
+  }
+
+  async function cargar() {
+    try {
+      const datos = await pedir(url(base + "/ideas?orderBy=fecha%20desc&pageSize=100&"));
+      lista.replaceChildren(...(datos.documents || []).map(d =>
+        fila(d.fields.texto.stringValue, new Date(d.fields.fecha.timestampValue))));
+    } catch (e) {
+      aviso.textContent = "No se pudo cargar la lista de ideas.";
+    }
+  }
+
+  form.addEventListener("submit", async evento => {
+    evento.preventDefault();
+    const texto = campo.value.trim();
+    if (texto.length < 3) { aviso.textContent = "Escribí un poco más."; return; }
+    boton.disabled = true;
+    aviso.textContent = "Enviando…";
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try {
+      await pedir(url(base + ":commit?"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ writes: [{
+          update: { name: base + "/ideas/" + id, fields: { texto: { stringValue: texto } } },
+          updateTransforms: [{ fieldPath: "fecha", setToServerValue: "REQUEST_TIME" }],
+          currentDocument: { exists: false }
+        }] })
+      });
+      lista.prepend(fila(texto, new Date()));
+      campo.value = "";
+      aviso.textContent = "¡Listo! Tu idea quedó anotada.";
+    } catch (e) {
+      aviso.textContent = "No se pudo enviar. Probá de nuevo.";
+    }
+    boton.disabled = false;
+  });
+
+  cargar();
+})();

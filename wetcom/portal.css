@@ -32,7 +32,7 @@ body:not(.con-gl) [data-escena="8"] { background: linear-gradient(#3f7fc4, #2c5a
 }
 .franja:last-child { border-right: 0; }
 
-.portada h1, .entrar { position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; white-space: nowrap; }
+.portada h1, .acciones { position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; white-space: nowrap; }
 .portada h1 {
   top: 3.5vh;
   padding: .4rem 1.4rem;
@@ -43,14 +43,19 @@ body:not(.con-gl) [data-escena="8"] { background: linear-gradient(#3f7fc4, #2c5a
   letter-spacing: .4em;
   text-transform: uppercase;
 }
-.entrar {
-  bottom: 4vh;
+.acciones { bottom: 4vh; display: flex; gap: 1rem; }
+.entrar, .sumar {
   padding: .85rem 3rem;
-  background: #f4f1ea;
-  color: #07070a;
+  border: 1px solid #f4f1ea;
   font-weight: 700;
   letter-spacing: .2em;
   text-transform: uppercase;
+}
+.sumar { background: rgba(0, 0, 0, .7); }
+.sumar:hover { border-color: #fff; box-shadow: 0 0 30px rgba(255, 255, 255, .5); }
+.entrar {
+  background: #f4f1ea;
+  color: #07070a;
 }
 .entrar:hover { background: #fff; box-shadow: 0 0 30px rgba(255, 255, 255, .5); }
 
@@ -75,6 +80,21 @@ body:not(.con-gl) [data-escena="8"] { background: linear-gradient(#3f7fc4, #2c5a
   50% { transform: translate(-2px, 1px) scaleY(1.08); }
   100% { transform: translate(0, -1px) skewX(-3deg); }
 }
+
+/* ── Buzón de ideas ── */
+.ideas { background: #07070a; border-top: 1px solid rgba(255, 255, 255, .55); padding: 4rem clamp(1.25rem, 6vw, 5rem); }
+.ideas > * { max-width: 46rem; margin-inline: auto; }
+.ideas h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1; margin-bottom: .8rem; }
+.ideas > p { color: #c9c6bf; }
+#form-idea { display: flex; flex-direction: column; gap: .6rem; margin-block: 1.5rem .6rem; }
+#form-idea label { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+#idea { width: 100%; padding: .9rem; background: #131318; color: inherit; border: 1px solid rgba(255, 255, 255, .35); font: inherit; resize: vertical; }
+#form-idea button { align-self: flex-start; padding: .85rem 2rem; background: #f4f1ea; color: #07070a; border: 0; font: 700 .85rem "Inter Tight", system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+#idea:focus-visible, #form-idea button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#idea:disabled, #form-idea button:disabled { opacity: .45; cursor: default; }
+#lista-ideas { list-style: none; margin-top: 1.5rem; }
+#lista-ideas li { padding: .9rem 0; border-top: 1px solid rgba(255, 255, 255, .2); overflow-wrap: anywhere; white-space: pre-line; }
+#lista-ideas time { font-size: .8rem; color: #8f8c86; }
 
 /* ── Biblioteca ── */
 .zona {
@@ -117,10 +137,11 @@ body:not(.con-gl) [data-escena="8"] { background: linear-gradient(#3f7fc4, #2c5a
   .letra { --tam: min(20vw, 10vh); }
   /* título y botón en su propio renglón, sin tapar las escenas */
   .portada { display: flex; flex-direction: column; }
-  .portada h1, .entrar { position: static; transform: none; align-self: center; }
+  .portada h1, .acciones { position: static; transform: none; align-self: center; }
   .portada h1 { margin: .6rem 0; letter-spacing: .2em; }
   .franjas { flex: 1; height: auto; min-height: 0; }
-  .entrar { margin: .7rem 0; }
+  .acciones { margin: .7rem 0; gap: .5rem; }
+  .entrar, .sumar { padding: .75rem 1.1rem; font-size: .8rem; letter-spacing: .12em; }
   .tarjeta { flex-basis: 100%; }
 }
 

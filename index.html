@@ -24,8 +24,23 @@
         <a class="franja" data-escena="4" href="#terror" aria-label="O: terror"><span class="letra o">O</span></a>
         <a class="franja" data-escena="5" href="#deporte" aria-label="M: deporte"><span class="letra m">M</span></a>
       </nav>
-      <a class="entrar" href="#terror">Entrar</a>
+      <div class="acciones">
+        <a class="entrar" href="#terror">Entrar</a>
+        <a class="sumar" href="#ideas">Añadir al juego</a>
+      </div>
     </header>
+
+    <section class="ideas" id="ideas">
+      <h2>Añadí al juego</h2>
+      <p>Escribí tu idea para <strong>FoX-MomEr</strong>. Queda anotada en la lista para sumarla al juego.</p>
+      <form id="form-idea">
+        <label for="idea">Tu idea</label>
+        <textarea id="idea" rows="3" maxlength="500" required></textarea>
+        <button type="submit">Enviar idea</button>
+      </form>
+      <p id="aviso-idea" role="status"></p>
+      <ol id="lista-ideas"></ol>
+    </section>
 
     <section class="zona" id="terror" data-base="6" data-escena="6">
       <h2>Terror</h2>
@@ -49,6 +64,8 @@
   <script src="wetcom/escenas.js"></script>
   <script src="wetcom/portal.js"></script>
   <script src="wetcom/dibujo.js"></script>
+  <script src="wetcom/firebase-config.js"></script>
+  <script src="wetcom/ideas.js"></script>
   <script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
 </body>
 </html>
