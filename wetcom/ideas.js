@@ -5,6 +5,10 @@
   const boton = form.querySelector("button");
   const aviso = document.getElementById("aviso-idea");
   const lista = document.getElementById("lista-ideas");
+  const cuenta = document.getElementById("cuenta");
+  const vacia = document.getElementById("sin-ideas");
+  const contar = () => { cuenta.textContent = campo.value.length + " / 500"; };
+  campo.addEventListener("input", contar);
 
   if (!FIREBASE.proyecto || !FIREBASE.clave) {
     campo.disabled = boton.disabled = true;
@@ -37,6 +41,7 @@
       const datos = await pedir(url(base + "/ideas?orderBy=fecha%20desc&pageSize=100&"));
       lista.replaceChildren(...(datos.documents || []).map(d =>
         fila(d.fields.texto.stringValue, new Date(d.fields.fecha.timestampValue))));
+      vacia.hidden = lista.children.length > 0;
     } catch (e) {
       aviso.textContent = "No se pudo cargar la lista de ideas.";
     }
@@ -60,7 +65,9 @@
         }] })
       });
       lista.prepend(fila(texto, new Date()));
+      vacia.hidden = true;
       campo.value = "";
+      contar();
       aviso.textContent = "¡Listo! Tu idea quedó anotada.";
     } catch (e) {
       aviso.textContent = "No se pudo enviar. Probá de nuevo.";

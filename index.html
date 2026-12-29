@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@900&family=Inter+Tight:wght@400;500;700;800&family=Nosifer&family=Orbitron:wght@700&family=Poiret+One&family=Racing+Sans+One&family=Rubik+Glitch&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="wetcom/portal.css">
+  <link rel="stylesheet" href="wetcom/portal.css?v=3">
 </head>
 <body>
   <canvas id="lienzo" aria-hidden="true"></canvas>
@@ -31,15 +31,27 @@
     </header>
 
     <section class="ideas" id="ideas">
-      <h2>Añadí al juego</h2>
-      <p>Escribí tu idea para <strong>FoX-MomEr</strong>. Queda anotada en la lista para sumarla al juego.</p>
-      <form id="form-idea">
-        <label for="idea">Tu idea</label>
-        <textarea id="idea" rows="3" maxlength="500" required></textarea>
-        <button type="submit">Enviar idea</button>
-      </form>
-      <p id="aviso-idea" role="status"></p>
-      <ol id="lista-ideas"></ol>
+      <div class="ideas-caja">
+        <header class="ideas-titulo">
+          <p class="sobre">Añadí al juego</p>
+          <h2>FoX-MomEr</h2>
+          <p>¿Qué le pondrías? Escribí tu idea y queda anotada para sumarla al juego.</p>
+        </header>
+
+        <form id="form-idea">
+          <label for="idea">Tu idea</label>
+          <textarea id="idea" rows="4" maxlength="500" placeholder="Me gustaría que el juego tenga…" required></textarea>
+          <div class="form-pie">
+            <span id="cuenta">0 / 500</span>
+            <button type="submit">Enviar idea</button>
+          </div>
+          <p id="aviso-idea" role="status"></p>
+        </form>
+
+        <h3>Ideas anotadas</h3>
+        <ol id="lista-ideas"></ol>
+        <p id="sin-ideas" hidden>Todavía no hay ideas. La primera puede ser la tuya.</p>
+      </div>
     </section>
 
     <section class="zona" id="terror" data-base="6" data-escena="6">
@@ -61,11 +73,11 @@
   </main>
 
   <script src="wetcom/vendor/three.min.js"></script>
-  <script src="wetcom/escenas.js"></script>
-  <script src="wetcom/portal.js"></script>
-  <script src="wetcom/dibujo.js"></script>
-  <script src="wetcom/firebase-config.js"></script>
-  <script src="wetcom/ideas.js"></script>
+  <script src="wetcom/escenas.js?v=3"></script>
+  <script src="wetcom/portal.js?v=3"></script>
+  <script src="wetcom/dibujo.js?v=3"></script>
+  <script src="wetcom/firebase-config.js?v=3"></script>
+  <script src="wetcom/ideas.js?v=3"></script>
   <script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
 </body>
 </html>
