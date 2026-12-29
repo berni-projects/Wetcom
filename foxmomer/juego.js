@@ -114,6 +114,29 @@
     }, true);
   });
 
+  // ── Las ideas de la gente ──
+  const cosas = crearCosas(scene, camara);
+  let fusionado = false, ojos = OJOS;
+  const aviso = document.getElementById("aviso");
+  const cercaDelRobot = () => Math.hypot(cosas.robot.position.x - jugador.x, cosas.robot.position.z - jugador.z) < 3.5;
+  function fusionar() {
+    if (!fusionado && !cercaDelRobot()) return;
+    fusionado = !fusionado;
+    if (!fusionado) { // el compañero vuelve a salir adelante tuyo
+      let x = jugador.x - Math.sin(mirarY) * 2.2, z = jugador.z - Math.cos(mirarY) * 2.2;
+      cosas.robot.position.set(x, 0, z);
+    }
+    cosas.robot.visible = !fusionado;
+    cosas.brazos.visible = fusionado;
+    const destello = document.getElementById("destello");
+    destello.classList.remove("ya"); void destello.offsetWidth; destello.classList.add("ya");
+  }
+  // nadie atraviesa el inodoro ni al robot
+  function chocar(o, radio) {
+    const dx = jugador.x - o.x, dz = jugador.z - o.z, d = Math.hypot(dx, dz);
+    if (d < radio && d > 0) { jugador.x = o.x + dx / d * radio; jugador.z = o.z + dz / d * radio; }
+  }
+
   // ── Jugador ──
   const jugador = new THREE.Vector3(0, 0, 0);
   let caida = 0, mirarX = 0, mirarY = 0, jugando = false;
@@ -133,6 +156,7 @@
   });
   addEventListener("keydown", e => {
     teclas.add(e.code);
+    if (jugando && e.code === "KeyE" && !e.repeat) fusionar();
     if (jugando) e.preventDefault();
   });
   addEventListener("keyup", e => teclas.delete(e.code));
@@ -150,6 +174,8 @@
       const lejos = Math.hypot(jugador.x, jugador.z);
       if (lejos > LIMITE) { jugador.x *= LIMITE / lejos; jugador.z *= LIMITE / lejos; }
     }
+    chocar(cosas.inodoro, cosas.inodoro.r);
+    if (!fusionado) chocar(cosas.robot.position, .9);
     if (teclas.has("Space") && jugador.y === 0) caida = SALTO;
     caida -= GRAVEDAD * dt;
     jugador.y = Math.max(0, jugador.y + caida * dt);
@@ -167,7 +193,11 @@
       camara.updateProjectionMatrix();
     }
     if (jugando) mover(dt);
-    camara.position.set(jugador.x, jugador.y + OJOS, jugador.z);
+    cosas.animar(ms / 1000);
+    if (!fusionado) cosas.robot.rotation.y = Math.atan2(jugador.x - cosas.robot.position.x, jugador.z - cosas.robot.position.z);
+    ojos += ((fusionado ? 3.4 : OJOS) - ojos) * Math.min(1, dt * 6);
+    aviso.textContent = !jugando ? "" : fusionado ? "E para separarte" : cercaDelRobot() ? "E para fusionarte" : "";
+    camara.position.set(jugador.x, jugador.y + ojos, jugador.z);
     camara.rotation.set(mirarX, mirarY, 0);
     renderer.render(scene, camara);
     requestAnimationFrame(cuadro);

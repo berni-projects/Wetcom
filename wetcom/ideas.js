@@ -7,8 +7,22 @@
   const lista = document.getElementById("lista-ideas");
   const cuenta = document.getElementById("cuenta");
   const vacia = document.getElementById("sin-ideas");
-  const contar = () => { cuenta.textContent = campo.value.length + " / 500"; };
+  const contar = () => { cuenta.textContent = campo.value.length + " / 200"; };
   campo.addEventListener("input", contar);
+
+  // Tope por día y por navegador (se anota en el propio navegador).
+  const TOPE = 5;
+  const hoy = () => new Date().toLocaleDateString("es-AR");
+  function enviadasHoy() {
+    try {
+      const dato = JSON.parse(localStorage.getItem("ideas-dia"));
+      return dato && dato.dia === hoy() ? dato.n : 0;
+    } catch (e) { return 0; }
+  }
+  function anotarEnvio() {
+    try { localStorage.setItem("ideas-dia", JSON.stringify({ dia: hoy(), n: enviadasHoy() + 1 })); } catch (e) {}
+  }
+  const LLENO = "Ya mandaste tus " + TOPE + " ideas de hoy. Volvé mañana.";
 
   if (!FIREBASE.proyecto || !FIREBASE.clave) {
     campo.disabled = boton.disabled = true;
@@ -52,6 +66,8 @@
     const texto = campo.value.trim();
     if (texto.length < 3) { aviso.textContent = "Escribí un poco más."; return; }
     if (!esIdea(texto)) { aviso.textContent = "Eso no parece una idea. Contanos qué le pondrías al juego."; return; }
+    if (esCompleja(texto)) { aviso.textContent = "Esa idea es demasiado grande. Probá con una sola cosa, más simple."; return; }
+    if (enviadasHoy() >= TOPE) { aviso.textContent = LLENO; return; }
     boton.disabled = true;
     aviso.textContent = "Enviando…";
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
@@ -69,7 +85,9 @@
       vacia.hidden = true;
       campo.value = "";
       contar();
-      aviso.textContent = "¡Listo! Tu idea quedó anotada.";
+      anotarEnvio();
+      const quedan = TOPE - enviadasHoy();
+      aviso.textContent = quedan > 0 ? "¡Listo! Tu idea quedó anotada. Hoy te quedan " + quedan + "." : "¡Listo! Tu idea quedó anotada. " + LLENO;
     } catch (e) {
       aviso.textContent = "No se pudo enviar. Probá de nuevo.";
     }
