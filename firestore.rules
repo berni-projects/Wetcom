@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Votación del póster de DROWNED: un documento por votante; nadie edita ni borra desde la web.
+    match /votos_drowned/{votante} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['poster', 'fecha'])
+                    && request.resource.data.poster in ['azulejos', 'amarillo', 'mosaico', 'pintura']
+                    && request.resource.data.fecha == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

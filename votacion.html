@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Votá el póster de DROWNED · WETCOM STUDIOS</title>
+  <meta name="description" content="Elegí el póster de DROWNED entre cuatro propuestas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="wetcom/votacion.css?v=1">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="volver" href="index.html#terror">← Biblioteca</a>
+    <h1>drowned</h1>
+    <p class="bajada">Cuatro pósters, uno solo sale a la superficie. Elegí el tuyo.</p>
+  </header>
+
+  <main>
+    <form id="votacion">
+      <fieldset>
+        <legend class="oculto">Pósters de DROWNED</legend>
+        <div id="posters" class="posters"></div>
+      </fieldset>
+      <div class="barra">
+        <p id="aviso" role="status">Tocá un póster para verlo en grande.</p>
+        <button id="votar" type="submit" disabled>Votar</button>
+      </div>
+    </form>
+  </main>
+
+  <dialog id="visor" aria-labelledby="visor-nombre">
+    <button class="cerrar" type="button" aria-label="Cerrar">✕</button>
+    <img id="visor-img" alt="">
+    <div class="visor-pie">
+      <button class="flecha" type="button" data-paso="-1" aria-label="Póster anterior">‹</button>
+      <div>
+        <p id="visor-nombre"></p>
+        <button id="visor-elegir" type="button">Elegir este</button>
+      </div>
+      <button class="flecha" type="button" data-paso="1" aria-label="Póster siguiente">›</button>
+    </div>
+  </dialog>
+
+  <script src="wetcom/firebase-config.js?v=1"></script>
+  <script src="wetcom/votacion.js?v=1"></script>
+</body>
+</html>

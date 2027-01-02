@@ -90,6 +90,8 @@ body:not(.con-gl) [data-escena="8"] { background: linear-gradient(#3f7fc4, #2c5a
   border-top: 1px solid rgba(255, 255, 255, .55);
 }
 .zona h2 { font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 800; line-height: 1; text-shadow: 0 4px 24px #000; }
+.llamado { align-self: flex-start; padding: .8rem 1.6rem; border-radius: 99px; background: #e8cf45; color: #101408; font-weight: 800; }
+.llamado:hover { background: #f6e06a; }
 .tarjetas { display: flex; flex-wrap: wrap; gap: 1rem; }
 .tarjeta {
   flex: 0 1 320px;
