@@ -6,13 +6,13 @@
 const JUEGOS = [
   { titulo: "DROWNED", zona: "terror", escena: 6, url: "https://poolrooms.wetcom.ar/", imagen: "imagenes/drowned.jpg", poster: true,
     texto: "Un complejo acuático sin dirección. Recuperá las cintas y cuidá el aire." },
-  { titulo: "HAPPYHEAD", zona: "terror", escena: 1, url: "https://hh.wetcom.ar/", imagen: "imagenes/hh.jpg",
+  { titulo: "HAPPYHEAD", zona: "terror", escena: 1, url: "https://hh.wetcom.ar/", imagen: "imagenes/hh.jpg?v=2", poster: true,
     texto: "Sonríe. Ya no duele. Sobreviví a la infección de 1977 y llegá al refugio. Solo para mayores de 18." },
-  { titulo: "NINPHADORAH", zona: "ficcion", escena: 7, url: "https://ninphadorah.wetcom.ar/", imagen: "imagenes/ninphadorah.jpg",
+  { titulo: "NINPHADORAH", zona: "ficcion", escena: 7, url: "https://ninphadorah.wetcom.ar/", imagen: "imagenes/ninphadorah.jpg?v=2", poster: true,
     texto: "Una odisea entre mundos: veintitrés planetas, cuatro dimensiones y un infinito." },
   { titulo: "F0 GRAND PRIX", zona: "deporte", escena: 8, url: "https://fgp.wetcom.ar/", imagen: "imagenes/fgp.jpg",
     texto: "Elegí escudería y corré por copas de todo el mundo. Carrera rápida, modo historia y dos jugadores." },
-  { titulo: "SKY PAULS", zona: "deporte", escena: 5, url: "https://sp.wetcom.ar/", imagen: "imagenes/sp.jpg",
+  { titulo: "SKY PAULS", zona: "deporte", escena: 5, url: "https://sp.wetcom.ar/", imagen: "imagenes/sp.jpg?v=2", poster: true,
     texto: "Parkour y caída libre en primera persona, hasta 12 jugadores. Se juega en computadora, con teclado y mouse." }
 ];
 
